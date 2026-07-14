@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitHub Pages Publikálási Útmutató</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f3f4f6;
+        }
+    </style>
+</head>
+<body class="text-gray-800 antialiased leading-relaxed">
+
+    <!-- Header Section -->
+    <header class="bg-slate-900 text-white py-12 px-4 shadow-lg">
+        <div class="max-w-4xl mx-auto text-center">
+            <svg class="w-16 h-16 mx-auto mb-4 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+            </svg>
+            <h1 class="text-3xl md:text-5xl font-extrabold mb-4 tracking-tight">Hogyan publikáld az első weboldalad?</h1>
+            <p class="text-lg md:text-xl text-slate-300">Lépésről-lépésre útmutató egy <code>index.html</code> fájl feltöltéséhez és a GitHub Pages beállításához.</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+        
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden mb-8">
+            <div class="p-6 md:p-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-2">Bevezető</h2>
+                <p class="text-gray-600 mb-4">Webszerkesztőként a leggyorsabb módja egy statikus (HTML/CSS/JS) oldal élesítésének a GitHub Pages. Ebben a leírásban teljesen a nulláról indulunk: megmutatjuk, hogyan hozz létre fiókot, egy üres tárolót, és hogyan élesítsd a kódodat.</p>
+            </div>
+        </div>
+
+        <div class="space-y-6">
+
+            <!-- Step 1 -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 md:p-8 flex flex-col md:flex-row gap-6 items-start relative hover:shadow-md transition-shadow">
+                <div class="flex-shrink-0 bg-blue-600 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl shadow-inner">1</div>
+                <div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">GitHub fiók létrehozása</h3>
+                    <p class="text-gray-600 mb-3">Ha még nincs GitHub fiókod, először azt kell készítened.</p>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2 ml-2">
+                        <li>Látogass el a <a href="https://github.com" target="_blank" class="text-blue-600 hover:underline">github.com</a> oldalra.</li>
+                        <li>Kattints a jobb felső sarokban található <span class="font-semibold text-gray-900 bg-gray-100 px-2 py-1 rounded">Sign up</span> gombra.</li>
+                        <li>Add meg az e-mail címed, találj ki egy jelszót és egy egyedi felhasználónevet (username).</li>
+                        <li>Kövesd a képernyőn megjelenő utasításokat és igazold vissza az e-mail címedet.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 md:p-8 flex flex-col md:flex-row gap-6 items-start relative hover:shadow-md transition-shadow">
+                <div class="flex-shrink-0 bg-blue-600 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl shadow-inner">2</div>
+                <div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Új tároló (Repository) létrehozása</h3>
+                    <p class="text-gray-600 mb-3">A kódjaidat tárolókban (repository) tarthatod. Hozzunk létre egy újat!</p>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2 ml-2">
+                        <li>Jelentkezz be, és a kezdőoldalon bal oldalt kattints a zöld <span class="font-semibold text-white bg-green-600 px-2 py-1 rounded">New</span> gombra, vagy a fejlécben a <span class="font-bold">+</span> ikonra, majd a <span class="font-semibold text-gray-900 bg-gray-100 px-2 py-1 rounded">New repository</span> opcióra.</li>
+                        <li>A <strong>Repository name</strong> mezőbe írj egy nevet (pl. <em>elso-weboldalam</em>).</li>
+                        <li>Győződj meg róla, hogy a tároló <span class="font-semibold text-gray-900">Public</span> (nyilvános) beállításon van.</li>
+                        <li><strong>Fontos:</strong> Ne pipálj be semmit (ne adj hozzá README fájlt), hogy egy teljesen üres tárolót kapj!</li>
+                        <li>Kattints a zöld <span class="font-semibold text-white bg-green-600 px-2 py-1 rounded">Create repository</span> gombra.</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Step 3 -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 md:p-8 flex flex-col md:flex-row gap-6 items-start relative hover:shadow-md transition-shadow">
+                <div class="flex-shrink-0 bg-blue-600 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl shadow-inner">3</div>
+                <div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Az index.html feltöltése</h3>
+                    <p class="text-gray-600 mb-3">Most, hogy van egy üres tárolód, fel kell töltened az elkészült kódodat.</p>
+                    <ul class="list-disc list-inside text-gray-700 space-y-2 ml-2">
+                        <li>Kattints az <span class="font-semibold text-blue-600">uploading an existing file</span> hivatkozásra (vagy az Add file -> Upload files menüre).</li>
+                        <li>Húzd be a böngészőbe az elkészített <code>index.html</code> fájlodat.</li>
+                        <li>Görgess le, és kattints a zöld <span class="font-semibold text-white bg-green-600 px-3 py-1 rounded">Commit changes</span> gombra a mentéshez.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 md:p-8 flex flex-col md:flex-row gap-6 items-start relative hover:shadow-md transition-shadow">
+                <div class="flex-shrink-0 bg-blue-600 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl shadow-inner">4</div>
+                <div class="w-full">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Irány a Beállítások (Settings)</h3>
+                    <p class="text-gray-600 mb-3">Miután a fájl sikeresen felkerült, navigálj a tároló beállításaihoz.</p>
+                    <div class="bg-gray-50 border-l-4 border-slate-400 p-4 rounded-r-md">
+                        Kattints a felső menüsorban található <strong>⚙️ Settings</strong> (Beállítások) fülre.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 md:p-8 flex flex-col md:flex-row gap-6 items-start relative hover:shadow-md transition-shadow">
+                <div class="flex-shrink-0 bg-blue-600 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl shadow-inner">5</div>
+                <div class="w-full">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">A "Pages" menüpont kiválasztása</h3>
+                    <p class="text-gray-600 mb-3">A Beállítások oldalon keresd meg a bal oldali oldalsávot.</p>
+                    <div class="bg-gray-50 border-l-4 border-slate-400 p-4 rounded-r-md">
+                        Görgess le a "Code and automation" szekcióhoz, majd kattints a <strong>📄 Pages</strong> opcióra.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 6 -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 md:p-8 flex flex-col md:flex-row gap-6 items-start relative hover:shadow-md transition-shadow border-l-4 border-l-blue-500">
+                <div class="flex-shrink-0 bg-blue-600 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl shadow-inner">6</div>
+                <div class="w-full">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Branch és Mappa beállítása (A legfontosabb lépés!)</h3>
+                    <p class="text-gray-600 mb-4">Itt mondjuk meg a GitHub-nak, hogy honnan töltse be a weboldaladat.</p>
+                    
+                    <div class="bg-slate-800 text-slate-200 rounded-lg p-5 font-mono text-sm shadow-inner mb-4">
+                        <div class="mb-3">
+                            <span class="text-gray-400 block mb-1">Source (Forrás):</span>
+                            <span class="bg-slate-700 px-3 py-1.5 rounded inline-block text-white">Deploy from a branch</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+                            <div>
+                                <span class="text-gray-400 block mb-1">Branch (Ág):</span>
+                                <span class="bg-blue-600 px-3 py-1.5 rounded inline-block text-white font-bold">main</span>
+                            </div>
+                            <span class="hidden sm:inline text-slate-500 mt-5">/</span>
+                            <div>
+                                <span class="text-gray-400 block mb-1">Folder (Mappa):</span>
+                                <span class="bg-slate-700 px-3 py-1.5 rounded inline-block text-white font-bold">/ (root)</span>
+                            </div>
+                            <div class="mt-4 sm:mt-5 sm:ml-auto">
+                                <span class="bg-green-500 text-white font-bold px-4 py-2 rounded shadow cursor-pointer hover:bg-green-600 transition-colors">Save</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <ul class="list-disc list-inside text-gray-700 space-y-2 ml-2">
+                        <li>A <strong>Branch</strong> alatti első legördülő menüből válaszd ki a <span class="font-bold text-blue-600">main</span> (vagy <em>master</em>) ágat.</li>
+                        <li>A mellette lévő legördülő menü maradjon <span class="font-bold text-gray-800">/ (root)</span> álláson (ez azt jelenti, hogy a főkönyvtárból olvassa ki az <code>index.html</code>-t).</li>
+                        <li>Kattints a felbukkanó <strong>Save</strong> (Mentés) gombra!</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Step 7 -->
+            <div class="bg-green-50 rounded-xl shadow-sm border border-green-100 p-6 md:p-8 flex flex-col md:flex-row gap-6 items-start relative hover:shadow-md transition-shadow">
+                <div class="flex-shrink-0 bg-green-500 text-white w-12 h-12 rounded-full flex items-center justify-center font-bold text-xl shadow-inner">✓</div>
+                <div>
+                    <h3 class="text-xl font-bold text-green-900 mb-2">Készen is vagyunk! 🎉</h3>
+                    <p class="text-green-800 mb-3">A GitHub most a háttérben legenerálja az oldaladat. Ez általában 1-2 percet vesz igénybe.</p>
+                    <p class="text-green-800">Ugyanezen a "Pages" oldalon, a lap tetején hamarosan meg fog jelenni egy üzenet az élő linkkel, valahogy így:</p>
+                    <div class="mt-3 p-3 bg-white border border-green-200 rounded text-sm text-gray-600 font-mono inline-block shadow-sm">
+                        Your site is live at <a href="#" class="text-blue-600 hover:underline">https://felhasznaloneved.github.io/taroloneve/</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-400 py-8 text-center mt-12">
+        <p>Készítette egy virtuális webfejlesztő kolléga. Sok sikert a publikáláshoz! 🚀</p>
+    </footer>
+
+</body>
+</html>
